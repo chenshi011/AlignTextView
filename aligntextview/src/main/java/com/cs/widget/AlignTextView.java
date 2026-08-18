@@ -118,12 +118,15 @@ public class AlignTextView  extends TextView {
                         break;
                     case ALIGN_CENTER:
                     default:
-                        gap = lineCount > 1 ? (textW - measureW) / (lineCount - 1) : (textW - measureW);
                         x = layout.getParagraphLeft(i) + getPaddingLeft();
                         y = layout.getLineBottom(i);
-                        if (linCount > 1 && i == linCount - 1) { //最后一行保持默认方式
-                            canvas.drawText(line, 0, line.length(), layout.getParagraphLeft(i) + getPaddingLeft(), layout.getLineBottom(i), paint);
-                        }else {
+                        if (i == linCount - 1) { //最后一行保持默认方式, 单行居中
+                            if (linCount == 1) { //单行不拉伸
+                                x += (textW - measureW) / 2;
+                            }
+                            canvas.drawText(line, 0, line.length(), x, y, paint);
+                        } else {
+                            gap = lineCount > 1 ? (textW - measureW) / (lineCount - 1) : (textW - measureW);
                             for (int j = 0; j < line.length(); j++) {
                                 if (j > 0) {
                                     x = layout.getParagraphLeft(i) + getPaddingLeft() + gap * (j - 1) + paint.measureText(line, 0, j);
